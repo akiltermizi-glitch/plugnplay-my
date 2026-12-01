@@ -9,8 +9,11 @@ from __future__ import annotations
 
 import argparse
 import functools
+import http.client
 import json
 import os
+import socket
+import ssl
 import sys
 import threading
 import urllib.parse
@@ -56,6 +59,49 @@ def load_json_file(path: Path, default: Any = None) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _fetch_json_url(url: str, timeout: float = 5.0) -> Any:
+    """Fetch JSON quickly over IPv4 first on Windows to avoid 20s IPv6 fallback delays."""
+    current_url = url
+    for _ in range(3):
+        parsed = urllib.parse.urlparse(current_url)
+        if parsed.scheme == "https" and parsed.hostname:
+            try:
+                infos = socket.getaddrinfo(parsed.hostname, parsed.port or 443, socket.AF_INET, socket.SOCK_STREAM)
+                if infos:
+                    ipv4_ip = infos[0][4][0]
+                    port = parsed.port or 443
+                    path = parsed.path or "/"
+                    if parsed.query:
+                        path = f"{path}?{parsed.query}"
+
+                    ctx = ssl.create_default_context()
+                    raw_sock = socket.create_connection((ipv4_ip, port), timeout=min(timeout, 4.0))
+                    tls_sock = ctx.wrap_socket(raw_sock, server_hostname=parsed.hostname)
+                    conn = http.client.HTTPSConnection(parsed.hostname, port=port, timeout=timeout, context=ctx)
+                    conn.sock = tls_sock
+                    try:
+                        conn.request("GET", path, headers={"Host": parsed.netloc, "User-Agent": "PlugnplayMY/2.0", "Connection": "close"})
+                        resp = conn.getresponse()
+                        if resp.status in (301, 302, 303, 307, 308):
+                            loc = resp.getheader("Location")
+                            if loc:
+                                current_url = urllib.parse.urljoin(current_url, loc)
+                                continue
+                        if 200 <= resp.status < 300:
+                            return json.loads(resp.read().decode("utf-8"))
+                        raise RuntimeError(f"HTTP {resp.status}")
+                    finally:
+                        conn.close()
+            except Exception:
+                pass
+
+        req = urllib.request.Request(current_url, headers={"User-Agent": "PlugnplayMY/2.0"})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+
+    raise RuntimeError("Too many redirects")
+
+
 def fetch_games_catalog(base_dir: Path, config: dict[str, Any], cache_path: Path | None = None) -> dict[str, Any]:
     """Load game catalog: try online games_url -> local cache -> bundled games.json."""
     games_url = (config.get("games_url") or "").strip()
@@ -63,15 +109,13 @@ def fetch_games_catalog(base_dir: Path, config: dict[str, Any], cache_path: Path
 
     if games_url:
         try:
-            req = urllib.request.Request(games_url, headers={"User-Agent": "CekGameHDD/2.0"})
-            with urllib.request.urlopen(req, timeout=5) as resp:
-                payload = json.loads(resp.read().decode("utf-8"))
-                if isinstance(payload, dict) and isinstance(payload.get("games"), list):
-                    try:
-                        target_cache.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
-                    except Exception:
-                        pass
-                    return {"source": "online", "data": payload}
+            payload = _fetch_json_url(games_url, timeout=5.0)
+            if isinstance(payload, dict) and isinstance(payload.get("games"), list):
+                try:
+                    target_cache.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+                except Exception:
+                    pass
+                return {"source": "online", "data": payload}
         except Exception:
             pass
 

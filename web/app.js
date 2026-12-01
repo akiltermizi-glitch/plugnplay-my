@@ -206,9 +206,15 @@
   }
 
   async function loadCatalogDesktop() {
-    const res = await fetchJsonWithTimeout("/api/games", 8000);
-    state.games = (res.data && res.data.games) || [];
-    state.catalogSource = res.source || "local";
+    try {
+      const res = await fetchJsonWithTimeout("/api/games", 15000);
+      state.games = (res.data && res.data.games) || [];
+      state.catalogSource = res.source || "local";
+    } catch (_) {
+      const localData = await fetchJsonWithTimeout("data/games.json", 5000);
+      state.games = localData.games || [];
+      state.catalogSource = "local";
+    }
     updateCatalogBadge();
   }
 
