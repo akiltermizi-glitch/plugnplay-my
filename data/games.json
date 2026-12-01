@@ -1,0 +1,1014 @@
+{
+  "version": "1.1",
+  "updated_at": "2026-12-01",
+  "games": [
+    {
+      "id": "assassins-creed-iv-black-flag",
+      "title": "Assassin's Creed IV: Black Flag",
+      "genre": "Action / Adventure",
+      "size_gb": 48.29,
+      "min": {
+        "cpu_score": 3000,
+        "gpu_score": 1800,
+        "ram_gb": 4,
+        "vram_gb": 1,
+        "label": "Core 2 Quad / GTX 260 / 4GB RAM"
+      },
+      "rec": {
+        "cpu_score": 5000,
+        "gpu_score": 3500,
+        "ram_gb": 8,
+        "vram_gb": 2,
+        "label": "i5-2400S / GTX 660 / 8GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/242050/header.jpg"
+    },
+    {
+      "id": "black-myth-wukong",
+      "title": "Black Myth: Wukong",
+      "genre": "Action / RPG",
+      "size_gb": 141.11,
+      "min": {
+        "cpu_score": 12000,
+        "gpu_score": 10200,
+        "ram_gb": 16,
+        "vram_gb": 6,
+        "label": "i5-8400 / GTX 1060 6GB / 16GB RAM"
+      },
+      "rec": {
+        "cpu_score": 18000,
+        "gpu_score": 18000,
+        "ram_gb": 16,
+        "vram_gb": 8,
+        "label": "i7-9700 / RTX 2060 Super / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg"
+    },
+    {
+      "id": "call-of-duty-4-modern-warfare",
+      "title": "Call of Duty 4: Modern Warfare",
+      "genre": "FPS",
+      "size_gb": 13.12,
+      "min": {
+        "cpu_score": 1200,
+        "gpu_score": 400,
+        "ram_gb": 2,
+        "vram_gb": 1,
+        "label": "Dual Core / Intel HD / 2GB RAM"
+      },
+      "rec": {
+        "cpu_score": 2200,
+        "gpu_score": 900,
+        "ram_gb": 4,
+        "vram_gb": 1,
+        "label": "i3 / Intel UHD / 4GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/7940/header.jpg"
+    },
+    {
+      "id": "call-of-duty-black-ops",
+      "title": "Call of Duty: Black Ops",
+      "genre": "FPS",
+      "size_gb": 21.82,
+      "min": {
+        "cpu_score": 1600,
+        "gpu_score": 600,
+        "ram_gb": 2,
+        "vram_gb": 1,
+        "label": "Core 2 Duo / GeForce 8600GT / 2GB RAM"
+      },
+      "rec": {
+        "cpu_score": 2800,
+        "gpu_score": 1200,
+        "ram_gb": 4,
+        "vram_gb": 1,
+        "label": "i3 / Intel UHD / 4GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/42700/header.jpg"
+    },
+    {
+      "id": "call-of-duty-black-ops-ii",
+      "title": "Call of Duty: Black Ops II",
+      "genre": "FPS",
+      "size_gb": 30.84,
+      "min": {
+        "cpu_score": 2000,
+        "gpu_score": 800,
+        "ram_gb": 4,
+        "vram_gb": 1,
+        "label": "Core 2 Duo / GeForce 8800GT / 4GB RAM"
+      },
+      "rec": {
+        "cpu_score": 3500,
+        "gpu_score": 1600,
+        "ram_gb": 4,
+        "vram_gb": 1,
+        "label": "i3 / GTX 550 Ti / 4GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/202970/header.jpg"
+    },
+    {
+      "id": "call-of-duty-black-ops-iii",
+      "title": "Call of Duty: Black Ops III",
+      "genre": "FPS",
+      "size_gb": 208.88,
+      "min": {
+        "cpu_score": 4500,
+        "gpu_score": 2500,
+        "ram_gb": 6,
+        "vram_gb": 2,
+        "label": "i3-530 / GTX 470 / 6GB RAM"
+      },
+      "rec": {
+        "cpu_score": 7000,
+        "gpu_score": 5000,
+        "ram_gb": 8,
+        "vram_gb": 4,
+        "label": "i5-4590 / GTX 960 / 8GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/311210/header.jpg"
+    },
+    {
+      "id": "call-of-duty-modern-warfare-2",
+      "title": "Call of Duty: Modern Warfare 2",
+      "genre": "FPS",
+      "size_gb": 11.95,
+      "min": {
+        "cpu_score": 1400,
+        "gpu_score": 500,
+        "ram_gb": 2,
+        "vram_gb": 1,
+        "label": "Pentium 4 / GeForce 6600GT / 2GB RAM"
+      },
+      "rec": {
+        "cpu_score": 2500,
+        "gpu_score": 1000,
+        "ram_gb": 4,
+        "vram_gb": 1,
+        "label": "i3 / Intel UHD / 4GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/10180/header.jpg"
+    },
+    {
+      "id": "call-of-duty-modern-warfare-3",
+      "title": "Call of Duty: Modern Warfare 3",
+      "genre": "FPS",
+      "size_gb": 34.76,
+      "min": {
+        "cpu_score": 1800,
+        "gpu_score": 700,
+        "ram_gb": 4,
+        "vram_gb": 1,
+        "label": "Core 2 Duo / GeForce 8600GT / 4GB RAM"
+      },
+      "rec": {
+        "cpu_score": 3200,
+        "gpu_score": 1400,
+        "ram_gb": 4,
+        "vram_gb": 1,
+        "label": "i3 / GTS 450 / 4GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/115300/header.jpg"
+    },
+    {
+      "id": "call-of-duty-modern-warfare-4",
+      "title": "Call of Duty: Modern Warfare 4",
+      "genre": "FPS",
+      "size_gb": 69.16,
+      "min": {
+        "cpu_score": 6500,
+        "gpu_score": 5500,
+        "ram_gb": 8,
+        "vram_gb": 4,
+        "label": "i3-4340 / GTX 960 / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 11500,
+        "gpu_score": 11500,
+        "ram_gb": 16,
+        "vram_gb": 6,
+        "label": "i5-8400 / GTX 1660 / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2000950/header.jpg"
+    },
+    {
+      "id": "clair-obscur-expedition-33",
+      "title": "Clair Obscur: Expedition 33",
+      "genre": "RPG / Turn-Based",
+      "size_gb": 42.84,
+      "min": {
+        "cpu_score": 12000,
+        "gpu_score": 11000,
+        "ram_gb": 16,
+        "vram_gb": 6,
+        "label": "i7-8700K / GTX 1070 Ti / 16GB RAM"
+      },
+      "rec": {
+        "cpu_score": 18000,
+        "gpu_score": 19500,
+        "ram_gb": 16,
+        "vram_gb": 8,
+        "label": "i7-12700 / RTX 3070 / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1903340/header.jpg"
+    },
+    {
+      "id": "dark-souls-iii",
+      "title": "Dark Souls III",
+      "genre": "Action / Soulslike",
+      "size_gb": 25.23,
+      "min": {
+        "cpu_score": 4000,
+        "gpu_score": 3000,
+        "ram_gb": 8,
+        "vram_gb": 2,
+        "label": "i3-2100 / GTX 750 Ti / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 6500,
+        "gpu_score": 6000,
+        "ram_gb": 8,
+        "vram_gb": 4,
+        "label": "i7-3770 / GTX 970 / 8GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/374320/header.jpg"
+    },
+    {
+      "id": "demon-slayer-kimetsu-no-yaiba",
+      "title": "Demon Slayer -Kimetsu no Yaiba-",
+      "genre": "Fighting / Anime",
+      "size_gb": 9.21,
+      "min": {
+        "cpu_score": 4500,
+        "gpu_score": 3200,
+        "ram_gb": 6,
+        "vram_gb": 2,
+        "label": "i5-2400 / GTX 660 / 6GB RAM"
+      },
+      "rec": {
+        "cpu_score": 7500,
+        "gpu_score": 6500,
+        "ram_gb": 8,
+        "vram_gb": 4,
+        "label": "i5-6600 / GTX 960 / 8GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1490890/header.jpg"
+    },
+    {
+      "id": "dying-light-2",
+      "title": "Dying Light 2",
+      "genre": "Open World / Survival",
+      "size_gb": 48.04,
+      "min": {
+        "cpu_score": 8500,
+        "gpu_score": 7200,
+        "ram_gb": 8,
+        "vram_gb": 4,
+        "label": "i3-9100 / GTX 1050 Ti / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 14000,
+        "gpu_score": 14500,
+        "ram_gb": 16,
+        "vram_gb": 6,
+        "label": "i5-8600K / RTX 2060 / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/534380/header.jpg"
+    },
+    {
+      "id": "dragon-ball-sparking-zero",
+      "title": "DRAGON BALL: Sparking! ZERO",
+      "genre": "Fighting / Anime",
+      "size_gb": 33.59,
+      "min": {
+        "cpu_score": 10000,
+        "gpu_score": 8500,
+        "ram_gb": 8,
+        "vram_gb": 4,
+        "label": "i5-9600K / GTX 980 / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 14500,
+        "gpu_score": 14000,
+        "ram_gb": 16,
+        "vram_gb": 6,
+        "label": "i7-9700K / RTX 2060 / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1790600/header.jpg"
+    },
+    {
+      "id": "ea-sports-fc-27",
+      "title": "EA Sports FC 27",
+      "genre": "Sports / Football",
+      "size_gb": 61.58,
+      "min": {
+        "cpu_score": 7500,
+        "gpu_score": 6500,
+        "ram_gb": 8,
+        "vram_gb": 4,
+        "label": "i5-6600K / GTX 1050 Ti / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 12500,
+        "gpu_score": 12500,
+        "ram_gb": 16,
+        "vram_gb": 6,
+        "label": "i7-8700 / GTX 1660 / 16GB RAM"
+      },
+      "image": ""
+    },
+    {
+      "id": "elden-ring",
+      "title": "Elden Ring",
+      "genre": "RPG / Soulslike",
+      "size_gb": 69.16,
+      "min": {
+        "cpu_score": 9500,
+        "gpu_score": 8500,
+        "ram_gb": 12,
+        "vram_gb": 4,
+        "label": "i5-8400 / GTX 1060 3GB / 12GB RAM"
+      },
+      "rec": {
+        "cpu_score": 14000,
+        "gpu_score": 13500,
+        "ram_gb": 16,
+        "vram_gb": 6,
+        "label": "i7-8700K / GTX 1070 8GB / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg"
+    },
+    {
+      "id": "elden-ring-nightreign",
+      "title": "Elden Ring: Nightreign",
+      "genre": "Action / Soulslike",
+      "size_gb": 26.31,
+      "min": {
+        "cpu_score": 10500,
+        "gpu_score": 9000,
+        "ram_gb": 12,
+        "vram_gb": 4,
+        "label": "i5-10600 / GTX 1060 / 12GB RAM"
+      },
+      "rec": {
+        "cpu_score": 15500,
+        "gpu_score": 14500,
+        "ram_gb": 16,
+        "vram_gb": 6,
+        "label": "i5-11400 / GTX 1070 / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2622380/header.jpg"
+    },
+    {
+      "id": "fifa-17",
+      "title": "FIFA 17",
+      "genre": "Sports / Football",
+      "size_gb": 29.09,
+      "min": {
+        "cpu_score": 3500,
+        "gpu_score": 2000,
+        "ram_gb": 8,
+        "vram_gb": 2,
+        "label": "i3-2100 / GTX 460 / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 5500,
+        "gpu_score": 4000,
+        "ram_gb": 8,
+        "vram_gb": 2,
+        "label": "i5-3550 / GTX 660 / 8GB RAM"
+      },
+      "image": ""
+    },
+    {
+      "id": "fifa-23",
+      "title": "FIFA 23",
+      "genre": "Sports / Football",
+      "size_gb": 45.7,
+      "min": {
+        "cpu_score": 7000,
+        "gpu_score": 6000,
+        "ram_gb": 8,
+        "vram_gb": 4,
+        "label": "i5-6600K / GTX 1050 Ti / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 11500,
+        "gpu_score": 11000,
+        "ram_gb": 12,
+        "vram_gb": 6,
+        "label": "i7-6700 / GTX 1660 / 12GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1811260/header.jpg"
+    },
+    {
+      "id": "forza-horizon-4",
+      "title": "Forza Horizon 4",
+      "genre": "Racing / Open World",
+      "size_gb": 94.64,
+      "min": {
+        "cpu_score": 4800,
+        "gpu_score": 3800,
+        "ram_gb": 8,
+        "vram_gb": 2,
+        "label": "i3-4170 / GTX 650 Ti / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 8500,
+        "gpu_score": 8500,
+        "ram_gb": 12,
+        "vram_gb": 4,
+        "label": "i7-3820 / GTX 970 / 12GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1293830/header.jpg"
+    },
+    {
+      "id": "forza-horizon-5",
+      "title": "Forza Horizon 5",
+      "genre": "Racing / Open World",
+      "size_gb": 176.65,
+      "min": {
+        "cpu_score": 6500,
+        "gpu_score": 6000,
+        "ram_gb": 8,
+        "vram_gb": 4,
+        "label": "i5-4460 / GTX 970 / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 12000,
+        "gpu_score": 11500,
+        "ram_gb": 16,
+        "vram_gb": 6,
+        "label": "i5-8400 / GTX 1070 / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg"
+    },
+    {
+      "id": "forza-horizon-6",
+      "title": "Forza Horizon 6",
+      "genre": "Racing / Open World",
+      "size_gb": 145.12,
+      "min": {
+        "cpu_score": 12000,
+        "gpu_score": 11500,
+        "ram_gb": 16,
+        "vram_gb": 6,
+        "label": "i5-10400 / RTX 2060 / 16GB RAM"
+      },
+      "rec": {
+        "cpu_score": 18500,
+        "gpu_score": 19500,
+        "ram_gb": 16,
+        "vram_gb": 8,
+        "label": "i5-12400 / RTX 3070 / 16GB RAM"
+      },
+      "image": ""
+    },
+    {
+      "id": "ghost-of-tsushima-directors-cut",
+      "title": "Ghost of Tsushima DIRECTOR'S CUT",
+      "genre": "Open World / Action",
+      "size_gb": 53.66,
+      "min": {
+        "cpu_score": 10000,
+        "gpu_score": 8200,
+        "ram_gb": 8,
+        "vram_gb": 4,
+        "label": "i3-7100 / GTX 960 / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 16500,
+        "gpu_score": 16500,
+        "ram_gb": 16,
+        "vram_gb": 8,
+        "label": "i5-8600 / RTX 2060 / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2215430/header.jpg"
+    },
+    {
+      "id": "god-of-war",
+      "title": "God of War",
+      "genre": "Action / Adventure",
+      "size_gb": 35.28,
+      "min": {
+        "cpu_score": 6000,
+        "gpu_score": 5500,
+        "ram_gb": 8,
+        "vram_gb": 4,
+        "label": "i5-2500K / GTX 960 4GB / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 10500,
+        "gpu_score": 10200,
+        "ram_gb": 16,
+        "vram_gb": 6,
+        "label": "i5-6600K / GTX 1060 6GB / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1593500/header.jpg"
+    },
+    {
+      "id": "god-of-war-ragnarok",
+      "title": "God of War Ragnarök",
+      "genre": "Action / Adventure",
+      "size_gb": 160.23,
+      "min": {
+        "cpu_score": 8500,
+        "gpu_score": 8500,
+        "ram_gb": 8,
+        "vram_gb": 6,
+        "label": "i5-4670K / GTX 1060 6GB / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 14500,
+        "gpu_score": 15500,
+        "ram_gb": 16,
+        "vram_gb": 8,
+        "label": "i5-8600 / RTX 2060 Super / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2322010/header.jpg"
+    },
+    {
+      "id": "grand-theft-auto-iv",
+      "title": "Grand Theft Auto IV",
+      "genre": "Open World / Action",
+      "size_gb": 42.04,
+      "min": {
+        "cpu_score": 2200,
+        "gpu_score": 1000,
+        "ram_gb": 4,
+        "vram_gb": 1,
+        "label": "Core 2 Quad / GeForce 8600 / 4GB RAM"
+      },
+      "rec": {
+        "cpu_score": 4000,
+        "gpu_score": 2200,
+        "ram_gb": 8,
+        "vram_gb": 2,
+        "label": "i5 / GTX 650 / 8GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/12210/header.jpg"
+    },
+    {
+      "id": "grand-theft-auto-v",
+      "title": "Grand Theft Auto V",
+      "genre": "Open World / Action",
+      "size_gb": 119.66,
+      "min": {
+        "cpu_score": 3500,
+        "gpu_score": 2500,
+        "ram_gb": 8,
+        "vram_gb": 2,
+        "label": "i5-3470 / GTX 660 / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 7500,
+        "gpu_score": 6500,
+        "ram_gb": 16,
+        "vram_gb": 4,
+        "label": "i5-8400 / GTX 1060 / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg"
+    },
+    {
+      "id": "grand-theft-auto-the-trilogy-definitive-edition",
+      "title": "Grand Theft Auto: The Trilogy – The Definitive Edition",
+      "genre": "Open World / Action",
+      "size_gb": 31.39,
+      "min": {
+        "cpu_score": 5500,
+        "gpu_score": 4500,
+        "ram_gb": 8,
+        "vram_gb": 2,
+        "label": "i5-6600K / GTX 760 / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 9500,
+        "gpu_score": 9500,
+        "ram_gb": 16,
+        "vram_gb": 4,
+        "label": "i7-2700K / GTX 970 / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1547000/header.jpg"
+    },
+    {
+      "id": "hogwarts-legacy",
+      "title": "Hogwarts Legacy",
+      "genre": "RPG / Open World",
+      "size_gb": 71.22,
+      "min": {
+        "cpu_score": 10000,
+        "gpu_score": 8500,
+        "ram_gb": 16,
+        "vram_gb": 4,
+        "label": "i5-6600 / GTX 960 4GB / 16GB RAM"
+      },
+      "rec": {
+        "cpu_score": 15000,
+        "gpu_score": 15000,
+        "ram_gb": 16,
+        "vram_gb": 8,
+        "label": "i7-8700 / RTX 2060 / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/990080/header.jpg"
+    },
+    {
+      "id": "it-takes-two",
+      "title": "It Takes Two",
+      "genre": "Co-op / Adventure",
+      "size_gb": 44.84,
+      "min": {
+        "cpu_score": 5000,
+        "gpu_score": 3800,
+        "ram_gb": 8,
+        "vram_gb": 2,
+        "label": "i3-2100T / GTX 660 / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 8500,
+        "gpu_score": 8000,
+        "ram_gb": 16,
+        "vram_gb": 4,
+        "label": "i5-3570K / GTX 980 / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1426210/header.jpg"
+    },
+    {
+      "id": "left-4-dead-2",
+      "title": "Left 4 Dead 2",
+      "genre": "FPS / Co-op",
+      "size_gb": 21.43,
+      "min": {
+        "cpu_score": 1500,
+        "gpu_score": 500,
+        "ram_gb": 2,
+        "vram_gb": 1,
+        "label": "Pentium 4 / Intel HD / 2GB RAM"
+      },
+      "rec": {
+        "cpu_score": 2800,
+        "gpu_score": 1200,
+        "ram_gb": 4,
+        "vram_gb": 1,
+        "label": "Dual Core / Intel UHD / 4GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/550/header.jpg"
+    },
+    {
+      "id": "marvels-spider-man-remastered",
+      "title": "Marvel's Spider-Man Remastered",
+      "genre": "Open World / Action",
+      "size_gb": 53.71,
+      "min": {
+        "cpu_score": 6500,
+        "gpu_score": 5500,
+        "ram_gb": 8,
+        "vram_gb": 4,
+        "label": "i3-4160 / GTX 950 / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 10500,
+        "gpu_score": 10200,
+        "ram_gb": 16,
+        "vram_gb": 6,
+        "label": "i5-4670 / GTX 1060 6GB / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1817070/header.jpg"
+    },
+    {
+      "id": "marvels-spider-man-miles-morales",
+      "title": "Marvel's Spider-Man: Miles Morales",
+      "genre": "Open World / Action",
+      "size_gb": 53.57,
+      "min": {
+        "cpu_score": 6500,
+        "gpu_score": 5500,
+        "ram_gb": 8,
+        "vram_gb": 4,
+        "label": "i3-4160 / GTX 950 / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 10500,
+        "gpu_score": 10500,
+        "ram_gb": 16,
+        "vram_gb": 6,
+        "label": "i5-4670 / GTX 1060 6GB / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1817190/header.jpg"
+    },
+    {
+      "id": "marvels-spider-man-2",
+      "title": "Marvel's Spider-Man 2",
+      "genre": "Open World / Action",
+      "size_gb": 94.64,
+      "min": {
+        "cpu_score": 10000,
+        "gpu_score": 7800,
+        "ram_gb": 16,
+        "vram_gb": 4,
+        "label": "i3-8100 / GTX 1650 / 16GB RAM"
+      },
+      "rec": {
+        "cpu_score": 15000,
+        "gpu_score": 16500,
+        "ram_gb": 16,
+        "vram_gb": 8,
+        "label": "i5-8400 / RTX 3060 / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2651280/header.jpg"
+    },
+    {
+      "id": "mortal-kombat-1",
+      "title": "Mortal Kombat 1",
+      "genre": "Fighting",
+      "size_gb": 162.78,
+      "min": {
+        "cpu_score": 9500,
+        "gpu_score": 8000,
+        "ram_gb": 8,
+        "vram_gb": 4,
+        "label": "i5-6600 / GTX 980 / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 14500,
+        "gpu_score": 14500,
+        "ram_gb": 16,
+        "vram_gb": 6,
+        "label": "i5-8400 / GTX 1080 Ti / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1971870/header.jpg"
+    },
+    {
+      "id": "naruto-shippuden-ultimate-ninja-storm-4",
+      "title": "NARUTO SHIPPUDEN: Ultimate Ninja STORM 4",
+      "genre": "Fighting / Anime",
+      "size_gb": 36.7,
+      "min": {
+        "cpu_score": 3000,
+        "gpu_score": 1800,
+        "ram_gb": 4,
+        "vram_gb": 1,
+        "label": "i3-530 / 1GB VRAM / 4GB RAM"
+      },
+      "rec": {
+        "cpu_score": 5500,
+        "gpu_score": 3800,
+        "ram_gb": 8,
+        "vram_gb": 2,
+        "label": "i5-4460 / GTX 750 Ti / 8GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/349040/header.jpg"
+    },
+    {
+      "id": "need-for-speed-most-wanted-2005",
+      "title": "Need for Speed: Most Wanted (2005)",
+      "genre": "Racing",
+      "size_gb": 2.86,
+      "min": {
+        "cpu_score": 900,
+        "gpu_score": 300,
+        "ram_gb": 2,
+        "vram_gb": 1,
+        "label": "Pentium 4 / Intel HD / 2GB RAM"
+      },
+      "rec": {
+        "cpu_score": 1500,
+        "gpu_score": 600,
+        "ram_gb": 4,
+        "vram_gb": 1,
+        "label": "Dual Core / Intel UHD / 4GB RAM"
+      },
+      "image": ""
+    },
+    {
+      "id": "red-dead-redemption",
+      "title": "Red Dead Redemption",
+      "genre": "Open World / Action",
+      "size_gb": 17.94,
+      "min": {
+        "cpu_score": 5500,
+        "gpu_score": 5200,
+        "ram_gb": 8,
+        "vram_gb": 4,
+        "label": "i5-4670 / GTX 960 / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 9500,
+        "gpu_score": 12000,
+        "ram_gb": 8,
+        "vram_gb": 6,
+        "label": "i5-8500 / RTX 2070 / 8GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2668510/header.jpg"
+    },
+    {
+      "id": "red-dead-redemption-2",
+      "title": "Red Dead Redemption 2",
+      "genre": "Open World / Story",
+      "size_gb": 113.6,
+      "min": {
+        "cpu_score": 6500,
+        "gpu_score": 5500,
+        "ram_gb": 8,
+        "vram_gb": 2,
+        "label": "i5-2500K / GTX 770 / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 11000,
+        "gpu_score": 10200,
+        "ram_gb": 16,
+        "vram_gb": 6,
+        "label": "i7-4770K / GTX 1060 6GB / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg"
+    },
+    {
+      "id": "resident-evil-2",
+      "title": "Resident Evil 2",
+      "genre": "Horror / Action",
+      "size_gb": 23.61,
+      "min": {
+        "cpu_score": 5500,
+        "gpu_score": 4500,
+        "ram_gb": 8,
+        "vram_gb": 2,
+        "label": "i5-4460 / GTX 760 / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 9500,
+        "gpu_score": 9500,
+        "ram_gb": 8,
+        "vram_gb": 4,
+        "label": "i7-3770 / GTX 1060 / 8GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/883710/header.jpg"
+    },
+    {
+      "id": "resident-evil-4-remake",
+      "title": "Resident Evil 4 Remake",
+      "genre": "Horror / Action",
+      "size_gb": 68.72,
+      "min": {
+        "cpu_score": 8500,
+        "gpu_score": 6800,
+        "ram_gb": 8,
+        "vram_gb": 4,
+        "label": "Ryzen 3 1200 / GTX 1050 Ti / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 14000,
+        "gpu_score": 13500,
+        "ram_gb": 16,
+        "vram_gb": 6,
+        "label": "i7-8700 / GTX 1070 / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg"
+    },
+    {
+      "id": "sekiro-shadows-die-twice",
+      "title": "Sekiro: Shadows Die Twice",
+      "genre": "Action / Soulslike",
+      "size_gb": 14.24,
+      "min": {
+        "cpu_score": 4500,
+        "gpu_score": 3800,
+        "ram_gb": 8,
+        "vram_gb": 2,
+        "label": "i3-2100 / GTX 760 / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 6500,
+        "gpu_score": 6800,
+        "ram_gb": 8,
+        "vram_gb": 4,
+        "label": "i5-2500K / GTX 970 / 8GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/814380/header.jpg"
+    },
+    {
+      "id": "tekken-8",
+      "title": "TEKKEN 8",
+      "genre": "Fighting",
+      "size_gb": 129.88,
+      "min": {
+        "cpu_score": 8500,
+        "gpu_score": 6500,
+        "ram_gb": 8,
+        "vram_gb": 4,
+        "label": "i5-6600K / GTX 1050 Ti / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 14000,
+        "gpu_score": 13800,
+        "ram_gb": 16,
+        "vram_gb": 6,
+        "label": "i7-7700K / RTX 2070 / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1778820/header.jpg"
+    },
+    {
+      "id": "the-last-of-us-part-i",
+      "title": "The Last of Us Part I",
+      "genre": "Action / Story",
+      "size_gb": 80.96,
+      "min": {
+        "cpu_score": 11500,
+        "gpu_score": 9500,
+        "ram_gb": 16,
+        "vram_gb": 4,
+        "label": "i7-4770K / GTX 970 / 16GB RAM"
+      },
+      "rec": {
+        "cpu_score": 18000,
+        "gpu_score": 17500,
+        "ram_gb": 16,
+        "vram_gb": 8,
+        "label": "i7-8700 / RTX 2070 Super / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1888930/header.jpg"
+    },
+    {
+      "id": "the-last-of-us-part-ii",
+      "title": "The Last of Us Part II",
+      "genre": "Action / Story",
+      "size_gb": 102.75,
+      "min": {
+        "cpu_score": 10500,
+        "gpu_score": 8500,
+        "ram_gb": 16,
+        "vram_gb": 4,
+        "label": "i3-8100 / GTX 1650 / 16GB RAM"
+      },
+      "rec": {
+        "cpu_score": 16500,
+        "gpu_score": 16800,
+        "ram_gb": 16,
+        "vram_gb": 8,
+        "label": "i5-8600 / RTX 3060 / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2531310/header.jpg"
+    },
+    {
+      "id": "the-legend-of-zelda-breath-of-the-wild",
+      "title": "The Legend of Zelda: Breath of the Wild",
+      "genre": "Open World / Adventure (PC)",
+      "size_gb": 29.39,
+      "min": {
+        "cpu_score": 5500,
+        "gpu_score": 4500,
+        "ram_gb": 8,
+        "vram_gb": 2,
+        "label": "i5-6400 / GTX 950 / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 10500,
+        "gpu_score": 9500,
+        "ram_gb": 16,
+        "vram_gb": 4,
+        "label": "i5-10400 / GTX 1650 / 16GB RAM"
+      },
+      "image": ""
+    },
+    {
+      "id": "the-witcher-3-wild-hunt-remastered",
+      "title": "The Witcher 3: Wild Hunt Remastered",
+      "genre": "RPG / Open World",
+      "size_gb": 69.28,
+      "min": {
+        "cpu_score": 5500,
+        "gpu_score": 4500,
+        "ram_gb": 8,
+        "vram_gb": 4,
+        "label": "i5-7400 / GTX 970 / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 11000,
+        "gpu_score": 11500,
+        "ram_gb": 16,
+        "vram_gb": 6,
+        "label": "Ryzen 5 3600 / RTX 2060 / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg"
+    },
+    {
+      "id": "uncharted-legacy-of-thieves-collection",
+      "title": "Uncharted: Legacy of Thieves Collection",
+      "genre": "Action / Adventure",
+      "size_gb": 72.67,
+      "min": {
+        "cpu_score": 8500,
+        "gpu_score": 7000,
+        "ram_gb": 8,
+        "vram_gb": 4,
+        "label": "i5-4330 / GTX 960 4GB / 8GB RAM"
+      },
+      "rec": {
+        "cpu_score": 13500,
+        "gpu_score": 13500,
+        "ram_gb": 16,
+        "vram_gb": 6,
+        "label": "i7-4770 / GTX 1060 6GB / 16GB RAM"
+      },
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1659420/header.jpg"
+    }
+  ]
+}
