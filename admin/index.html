@@ -9,25 +9,29 @@
     :root {
       --bg: #0b1020; --surface: #131b31; --surface-2: #1a2442;
       --border: rgba(148,163,184,0.18); --text: #f1f5f9; --muted: #94a3b8;
-      --primary: #3b82f6; --green: #10b981; --red: #ef4444;
+      --primary: #3b82f6; --accent: #8b5cf6; --green: #10b981; --red: #ef4444;
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); }
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 18px 60px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 18px 60px; }
     header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
     h1 { margin: 0; font-size: 1.4rem; }
-    .muted { color: var(--muted); font-size: 0.88rem; margin: 4px 0 0; }
+    .muted { color: var(--muted); font-size: 0.86rem; margin: 4px 0 0; }
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .tab-btn { background: var(--surface); border: 1px solid var(--border); color: var(--muted); padding: 9px 15px; border-radius: 10px; font-weight: 600; cursor: pointer; }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .pane { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
     .pane.active { display: block; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .quick-row { display: grid; grid-template-columns: 2fr 1fr auto; gap: 12px; align-items: end; }
+    @media (max-width: 700px) { .quick-row { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
     label { font-size: 0.82rem; font-weight: 600; color: #cbd5e1; }
-    input, select, textarea { background: var(--bg); border: 1px solid var(--border); border-radius: 9px; color: var(--text); padding: 9px 11px; font-size: 0.9rem; width: 100%; }
-    .btn { border: 1px solid transparent; border-radius: 9px; padding: 9px 15px; font-weight: 600; cursor: pointer; font-size: 0.88rem; }
+    input, select, textarea { background: var(--bg); border: 1px solid var(--border); border-radius: 9px; color: var(--text); padding: 10px 11px; font-size: 0.9rem; width: 100%; }
+    .btn { border: 1px solid transparent; border-radius: 9px; padding: 10px 15px; font-weight: 600; cursor: pointer; font-size: 0.88rem; }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
     .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; }
     .btn-success { background: var(--green); color: #052e16; font-weight: 700; }
     .btn-danger { background: rgba(239,68,68,0.16); color: #f87171; border-color: rgba(239,68,68,0.3); }
     .btn-ghost { background: var(--surface-2); color: var(--text); border-color: var(--border); }
@@ -36,8 +40,13 @@
     th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
     th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
     .pkg-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 8px; }
-    .card-sub { background: rgba(11,16,32,0.55); border: 1px solid var(--border); border-radius: 11px; padding: 14px; margin-bottom: 16px; }
+    .card-sub { background: rgba(11,16,32,0.65); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    .card-auto { border-color: rgba(139, 92, 246, 0.45); background: linear-gradient(135deg, rgba(30, 58, 138, 0.25), rgba(15, 23, 42, 0.85)); }
+    .result-box { margin-top: 12px; padding: 11px 13px; border-radius: 9px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); font-size: 0.84rem; display: none; }
     .toast { position: fixed; top: 18px; right: 18px; background: #0f172a; border: 1px solid var(--green); padding: 10px 15px; border-radius: 10px; font-weight: 600; display: none; z-index: 99; }
+    .hidden { display: none !important; }
+    .checkline { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; margin-top: 6px; cursor: pointer; }
+    .checkline input { width: auto; }
     code { background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 5px; }
   </style>
 </head>
@@ -45,109 +54,110 @@
   <div class="wrap">
     <header>
       <div style="display:flex;align-items:center;gap:12px;">
-        <img src="logo.png" alt="Plugnplay.MY" style="width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid rgba(236,72,153,0.5);" />
+        <img src="logo.png" alt="Plugnplay.MY" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid rgba(236,72,153,0.5);" />
         <div>
           <h1>Panel Admin — Plugnplay.MY</h1>
-          <p class="muted">Urus nama kedai, nombor WhatsApp, harga pakej HDD, dan senarai game dengan mudah.</p>
+          <p class="muted" id="gameCountBadge">Memuatkan katalog...</p>
         </div>
       </div>
-      <span id="gameCountBadge" class="muted">Memuatkan...</span>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <button id="publishNowBtn" class="btn btn-success">🚀 Publish Online Sekarang</button>
+      </div>
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" data-tab="tabStore">1. Tetapan Kedai &amp; Harga</button>
-      <button class="tab-btn" data-tab="tabGames">2. Urus Senarai Game</button>
-      <button class="tab-btn" data-tab="tabGuide">3. Panduan Publish Online &amp; Bina .exe</button>
+      <button class="tab-btn active" data-tab="tabGames">1. Tambah &amp; Urus Game</button>
+      <button class="tab-btn" data-tab="tabStore">2. Tetapan Kedai &amp; Harga</button>
+      <button class="tab-btn" data-tab="tabGuide">3. Panduan Publish &amp; Bina .exe</button>
     </div>
 
-    <!-- Tab 1: Store & Prices -->
-    <section id="tabStore" class="pane active">
-      <div class="grid">
-        <div class="field">
-          <label for="shopName">Nama Kedai</label>
-          <input id="shopName" type="text" placeholder="cth: GameStore MY" />
+    <!-- Tab 1: Quick Auto-Add & Games Manager -->
+    <section id="tabGames" class="pane active">
+      <div class="card-sub card-auto">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div>
+            <h3 style="margin:0;">⚡ Tambah Game Pantas (Auto 100%)</h3>
+            <p class="muted">Masukkan <strong>Nama Game</strong> &amp; <strong>Saiz GB</strong> sahaja — cover, genre, dan spec Min/Rec ditarik automatik dari Steam!</p>
+          </div>
+          <button id="toggleBulkBtn" class="btn btn-ghost btn-sm">📋 Tambah Banyak Sekaligus</button>
         </div>
-        <div class="field">
-          <label for="whatsappNumber">Nombor WhatsApp Seller (format 601...)</label>
-          <input id="whatsappNumber" type="text" placeholder="cth: 60123456789" />
+
+        <div id="singleQuickWrap">
+          <div class="quick-row">
+            <div class="field" style="margin-bottom:0;">
+              <label for="qTitle">Nama Game</label>
+              <input id="qTitle" type="text" placeholder="cth: Cyberpunk 2077" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="qSize">Saiz (GB)</label>
+              <input id="qSize" type="number" step="0.01" min="0.1" placeholder="cth: 85.50" />
+            </div>
+            <button id="quickAddBtn" class="btn btn-accent">⚡ Auto-Tambah &amp; Publish</button>
+          </div>
         </div>
-      </div>
 
-      <div class="field">
-        <label for="shopTagline">Slogan / Penerangan Kedai</label>
-        <input id="shopTagline" type="text" />
-      </div>
-
-      <div class="field">
-        <label for="gamesUrl">Link Katalog Online (GitHub Pages URL — biarkan kosong jika belum upload)</label>
-        <input id="gamesUrl" type="text" placeholder="cth: https://username.github.io/cek-game-hdd/data/games.json" />
-      </div>
-
-      <div class="card-sub">
-        <label style="display:block;margin-bottom:8px;">Harga Pakej Hard Disk (isi harga RM sahaja, cth: 120)</label>
-        <div class="pkg-row" style="color:var(--muted);font-size:0.78rem;">
-          <span>Label Pakej</span><span>Kapasiti Boleh Guna (GB)</span><span>Harga (RM)</span>
+        <div id="bulkQuickWrap" class="hidden" style="margin-top:8px;">
+          <div class="field">
+            <label for="bulkText">Paste Senarai Game (1 baris satu game, format: <code>Nama Game - Saiz GB</code>)</label>
+            <textarea id="bulkText" rows="5" placeholder="Cyberpunk 2077 - 85.50 GB&#10;Sleeping Dogs: Definitive Edition - 20.40 GB&#10;Forza Motorsport - 118.20 GB"></textarea>
+          </div>
+          <button id="bulkAddBtn" class="btn btn-accent">⚡ Auto-Tambah Semua &amp; Publish</button>
         </div>
-        <div id="packagesWrap"></div>
+
+        <label class="checkline">
+          <input type="checkbox" id="autoPublishChk" checked />
+          <span>Auto-Publish terus ke Web &amp; semua <code>Plugnplay.MY.exe</code> selepas tambah</span>
+        </label>
+
+        <div id="quickResult" class="result-box"></div>
       </div>
 
-      <div class="field">
-        <label for="whatsappNote">Nota Hujung Laporan WhatsApp</label>
-        <input id="whatsappNote" type="text" />
-      </div>
-
-      <button id="saveStoreBtn" class="btn btn-success">💾 Simpan Tetapan Kedai</button>
-    </section>
-
-    <!-- Tab 2: Games Manager -->
-    <section id="tabGames" class="pane">
-      <div class="card-sub">
-        <h3 id="formTitle" style="margin:0 0 12px;">Tambah Game Baru</h3>
+      <!-- Collapsible Manual Edit Form (only shown when clicking Edit or Toggle Manual) -->
+      <div id="manualEditCard" class="card-sub hidden">
+        <h3 id="formTitle" style="margin:0 0 12px;">Edit Game Manual</h3>
         <input type="hidden" id="editIndex" value="-1" />
         <div class="grid">
           <div class="field">
             <label for="gTitle">Tajuk Game</label>
-            <input id="gTitle" type="text" placeholder="cth: Cyberpunk 2077" />
+            <input id="gTitle" type="text" />
           </div>
           <div class="field">
             <label for="gGenre">Genre</label>
-            <input id="gGenre" type="text" placeholder="cth: RPG / Open World" />
+            <input id="gGenre" type="text" />
           </div>
           <div class="field">
             <label for="gSize">Saiz Sebenar (GB)</label>
-            <input id="gSize" type="number" step="0.01" min="0.1" placeholder="cth: 85.50" />
+            <input id="gSize" type="number" step="0.01" min="0.1" />
           </div>
           <div class="field">
-            <label for="gSteamId">Steam AppID (pilihan — auto isi gambar cover)</label>
-            <input id="gSteamId" type="text" placeholder="cth: 1091500" />
+            <label for="gSteamId">Steam AppID (auto isi cover)</label>
+            <input id="gSteamId" type="text" />
           </div>
         </div>
-
         <div class="grid">
           <div class="field">
-            <label for="gImage">URL Gambar Cover (auto jika isi Steam AppID)</label>
-            <input id="gImage" type="text" placeholder="https://shared.fastly.steamstatic.com/..." />
+            <label for="gImage">URL Gambar Cover</label>
+            <input id="gImage" type="text" />
           </div>
           <div class="field">
             <label for="gPreset">Preset Tahap Berat Game</label>
             <select id="gPreset">
               <option value="light">Ringan (PC Office / Intel UHD Lepas)</option>
-              <option value="medium" selected>Sederhana (Entry Gaming — GTX 960 / 1050 Ti)</option>
+              <option value="medium">Sederhana (Entry Gaming — GTX 960 / 1050 Ti)</option>
               <option value="heavy">Berat (Mid Gaming — GTX 1060 / 1660 / 16GB RAM)</option>
               <option value="ultra">Sangat Berat (AAA High-End — RTX 2060+ / 16GB RAM)</option>
             </select>
           </div>
         </div>
-
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button id="saveGameBtn" class="btn btn-primary">+ Simpan Game ke Katalog</button>
-          <button id="resetFormBtn" class="btn btn-ghost">Batal / Reset Borang</button>
+          <button id="saveGameBtn" class="btn btn-primary">💾 Simpan Perubahan</button>
+          <button id="resetFormBtn" class="btn btn-ghost">Tutup</button>
         </div>
       </div>
 
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
         <input id="tableSearch" type="search" placeholder="Cari game dalam katalog..." style="max-width:320px;" />
-        <span class="muted">Setiap perubahan automatik disimpan ke <code>data/games.json</code> &amp; <code>web/data/games.json</code>.</span>
+        <button id="openManualBtn" class="btn btn-ghost btn-sm">+ Tambah Cara Manual</button>
       </div>
 
       <div style="overflow-x:auto;">
@@ -166,14 +176,52 @@
       </div>
     </section>
 
+    <!-- Tab 2: Store & Prices -->
+    <section id="tabStore" class="pane">
+      <div class="grid">
+        <div class="field">
+          <label for="shopName">Nama Kedai</label>
+          <input id="shopName" type="text" />
+        </div>
+        <div class="field">
+          <label for="whatsappNumber">Nombor WhatsApp Seller (format 601...)</label>
+          <input id="whatsappNumber" type="text" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="shopTagline">Slogan / Penerangan Kedai</label>
+        <input id="shopTagline" type="text" />
+      </div>
+
+      <div class="field">
+        <label for="gamesUrl">Link Katalog Online (GitHub Pages URL)</label>
+        <input id="gamesUrl" type="text" />
+      </div>
+
+      <div class="card-sub">
+        <label style="display:block;margin-bottom:8px;">Harga Pakej Hard Disk (RM)</label>
+        <div class="pkg-row" style="color:var(--muted);font-size:0.78rem;">
+          <span>Label Pakej</span><span>Kapasiti Boleh Guna (GB)</span><span>Harga (RM)</span>
+        </div>
+        <div id="packagesWrap"></div>
+      </div>
+
+      <div class="field">
+        <label for="whatsappNote">Nota Hujung Laporan WhatsApp</label>
+        <input id="whatsappNote" type="text" />
+      </div>
+
+      <button id="saveStoreBtn" class="btn btn-success">💾 Simpan Tetapan Kedai</button>
+    </section>
+
     <!-- Tab 3: Guide -->
     <section id="tabGuide" class="pane">
-      <h3 style="margin-top:0;">Langkah Kemaskini `.exe` &amp; Versi Web Online</h3>
-      <ol style="line-height:1.8;color:#cbd5e1;">
-        <li>Selepas ubah nama kedai, nombor WhatsApp, harga pakej, atau senarai game di Tab 1 &amp; 2, tutup tetingkap <code>Plugnplay.MY.exe</code> (jika sedang dibuka).</li>
-        <li>Double-click fail <code>build_exe.bat</code> di folder projek untuk bina semula <code>dist\Plugnplay.MY.exe</code> yang terkini.</li>
-        <li><strong>Untuk Versi Web Percuma &amp; Auto-Update:</strong> Upload kesemua isi folder <code>web/</code> ke repository GitHub anda dan aktifkan <strong>GitHub Pages</strong>.</li>
-        <li>Tampalkan URL seperti <code>https://username.github.io/nama-repo/data/games.json</code> ke ruangan <strong>Link Katalog Online</strong> di Tab 1, simpan, dan jalankan <code>build_exe.bat</code> sekali lagi.</li>
+      <h3 style="margin-top:0;">Panduan Ringkas Plugnplay.MY</h3>
+      <ol style="line-height:1.85;color:#cbd5e1;">
+        <li><strong>Tambah Game Baru:</strong> Di Tab 1, masukkan <strong>Nama Game</strong> &amp; <strong>Saiz (GB)</strong> sahaja kemudian klik <strong>⚡ Auto-Tambah &amp; Publish</strong>. Laman web &amp; `.exe` customer terus kemaskini automatik!</li>
+        <li><strong>Ubah Harga / WhatsApp:</strong> Tukar di Tab 2, klik <strong>🚀 Publish Online Sekarang</strong> untuk web, dan jalankan <code>build_exe.bat</code> jika mahu `.exe` baru dengan maklumat lalai terkini.</li>
+        <li><strong>Laman Web Customer:</strong> <a href="https://akiltermizi-glitch.github.io/plugnplay-my/" target="_blank" style="color:#60a5fa;">https://akiltermizi-glitch.github.io/plugnplay-my/</a></li>
       </ol>
     </section>
 
@@ -212,7 +260,7 @@
       t.textContent = msg;
       t.style.display = "block";
       clearTimeout(t._tm);
-      t._tm = setTimeout(() => { t.style.display = "none"; }, 2600);
+      t._tm = setTimeout(() => { t.style.display = "none"; }, 3000);
     }
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
@@ -222,6 +270,106 @@
         btn.classList.add("active");
         el(btn.dataset.tab).classList.add("active");
       });
+    });
+
+    el("toggleBulkBtn").addEventListener("click", () => {
+      const bulk = el("bulkQuickWrap");
+      const single = el("singleQuickWrap");
+      const showBulk = bulk.classList.contains("hidden");
+      bulk.classList.toggle("hidden", !showBulk);
+      single.classList.toggle("hidden", showBulk);
+      el("toggleBulkBtn").textContent = showBulk ? "← Tambah Satu Game" : "📋 Tambah Banyak Sekaligus";
+    });
+
+    el("openManualBtn").addEventListener("click", () => {
+      resetGameForm();
+      el("formTitle").textContent = "Tambah Game Manual";
+      el("manualEditCard").classList.remove("hidden");
+    });
+
+    function parseBulkClient(text) {
+      const entries = [];
+      for (const raw of (text || "").split(/\r?\n/)) {
+        const line = raw.trim();
+        if (!line || line.startsWith("#")) continue;
+        const m = line.match(/^(.*?)\s*(?:[-–|,])\s*([\d.]+)\s*(?:gb)?\s*$/i);
+        if (m) {
+          const title = m[1].trim();
+          const size_gb = parseFloat(m[2]);
+          if (title && size_gb > 0) entries.push({ title, size_gb });
+        }
+      }
+      return entries;
+    }
+
+    async function runQuickAdd(entries, triggerBtn) {
+      if (!entries.length) {
+        toast("Sila masukkan Nama Game dan Saiz GB yang sah.");
+        return;
+      }
+      const oldText = triggerBtn.textContent;
+      triggerBtn.disabled = true;
+      triggerBtn.textContent = "⏳ Sedang tarik data Steam & simpan...";
+      const publish = el("autoPublishChk").checked;
+      try {
+        const resp = await fetch("/api/admin/quick-add", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ entries, publish }),
+        });
+        const data = await resp.json();
+        if (!data.ok) {
+          toast("Ralat: " + data.error);
+          return;
+        }
+        adminState.games = data.games_payload.games;
+        renderGamesTable();
+
+        const box = el("quickResult");
+        box.style.display = "block";
+        const itemsHtml = (data.added || []).map((a) =>
+          `<li><strong>${a.title}</strong> (${Number(a.size_gb).toFixed(2)} GB) — ${a.genre} • ${a.steam_found ? "✅ Data Steam Automatik" : "⚙️ Preset Lalai"}<br><span class="muted">Min: ${a.min_label} | Rec: ${a.rec_label}</span></li>`
+        ).join("");
+        const pubStatus = publish
+          ? (data.published ? "✅ Berjaya di-publish ke Web & .exe customer!" : `⚠️ Disimpan lokal, tapi gagal publish: ${data.publish_error}`)
+          : "💾 Disimpan secara lokal (klik Publish Online bila sedia).";
+        box.innerHTML = `<strong>${pubStatus}</strong><ul style="margin:6px 0 0;padding-left:18px;">${itemsHtml}</ul>`;
+
+        el("qTitle").value = "";
+        el("qSize").value = "";
+        el("bulkText").value = "";
+        toast(`${data.added.length} game berjaya ditambah!`);
+      } finally {
+        triggerBtn.disabled = false;
+        triggerBtn.textContent = oldText;
+      }
+    }
+
+    el("quickAddBtn").addEventListener("click", () => {
+      const title = el("qTitle").value.trim();
+      const size_gb = Number(el("qSize").value);
+      runQuickAdd(title && size_gb > 0 ? [{ title, size_gb }] : [], el("quickAddBtn"));
+    });
+
+    el("bulkAddBtn").addEventListener("click", () => {
+      const entries = parseBulkClient(el("bulkText").value);
+      runQuickAdd(entries, el("bulkAddBtn"));
+    });
+
+    el("publishNowBtn").addEventListener("click", async () => {
+      const btn = el("publishNowBtn");
+      const old = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳ Menghantar ke GitHub...";
+      try {
+        const resp = await fetch("/api/admin/publish", { method: "POST", body: "{}" });
+        const data = await resp.json();
+        if (data.ok) toast("✅ Web & katalog online .exe berjaya dikemaskini!");
+        else toast("Ralat publish: " + data.error);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = old;
+      }
     });
 
     function renderConfig() {
@@ -241,7 +389,7 @@
         row.innerHTML = `
           <input type="text" class="pkg-label" value="${p.label || ""}" />
           <input type="number" class="pkg-gb" value="${p.usable_gb || 465}" />
-          <input type="text" class="pkg-price" placeholder="cth: 120" value="${p.price_rm || ""}" />
+          <input type="text" class="pkg-price" placeholder="cth: 109" value="${p.price_rm || ""}" />
         `;
         wrap.appendChild(row);
       });
@@ -259,7 +407,7 @@
       const q = el("tableSearch").value.trim().toLowerCase();
       const tbody = el("gamesTbody");
       tbody.innerHTML = "";
-      el("gameCountBadge").textContent = `Jumlah Game: ${adminState.games.length}`;
+      el("gameCountBadge").textContent = `Jumlah Game Dalam Katalog: ${adminState.games.length}`;
 
       adminState.games.forEach((g, idx) => {
         if (q && !g.title.toLowerCase().includes(q) && !(g.genre || "").toLowerCase().includes(q)) return;
@@ -284,7 +432,8 @@
           const m = (g.image || "").match(/\/apps\/(\d+)\//);
           el("gSteamId").value = m ? m[1] : "";
           el("gPreset").value = detectPreset(g);
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          el("manualEditCard").classList.remove("hidden");
+          el("manualEditCard").scrollIntoView({ behavior: "smooth" });
         });
         tr.querySelector(".btn-del").addEventListener("click", async () => {
           if (!confirm(`Padam "${g.title}" daripada senarai?`)) return;
@@ -308,7 +457,7 @@
       }
       adminState.games = data.games_payload.games;
       renderGamesTable();
-      toast("Senarai game berjaya disimpan!");
+      toast("Senarai game disimpan! Klik Publish Online untuk kemaskini web.");
     }
 
     el("gSteamId").addEventListener("input", (e) => {
@@ -320,13 +469,13 @@
 
     function resetGameForm() {
       el("editIndex").value = "-1";
-      el("formTitle").textContent = "Tambah Game Baru";
       el("gTitle").value = "";
       el("gGenre").value = "";
       el("gSize").value = "";
       el("gSteamId").value = "";
       el("gImage").value = "";
       el("gPreset").value = "medium";
+      el("manualEditCard").classList.add("hidden");
     }
 
     el("resetFormBtn").addEventListener("click", resetGameForm);

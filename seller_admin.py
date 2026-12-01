@@ -1,8 +1,8 @@
-"""Local Seller Admin Panel for CekGameHDD.
+"""Local Seller Admin Panel for Plugnplay.MY.
 
-Lets the seller easily edit store branding, WhatsApp number, HDD package prices,
-online GitHub Pages URL, and add/edit/delete games without editing JSON manually.
-Saves atomically to both root config/data and web/ copies.
+Lets the seller add games in 1 click (title + size only -> auto-fetches cover,
+genre, and min/rec specs from Steam) and publish directly to GitHub Pages
+without manually editing JSON or running scripts.
 """
 
 from __future__ import annotations
@@ -20,12 +20,11 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
+from tools.publish_online import publish as publish_to_github
+from tools.steam_autofill import autofill_game_from_steam
+
 ROOT_DIR = Path(__file__).resolve().parent
 ADMIN_DIR = ROOT_DIR / "admin"
-CONFIG_PATH = ROOT_DIR / "config.json"
-WEB_CONFIG_PATH = ROOT_DIR / "web" / "config.json"
-GAMES_PATH = ROOT_DIR / "data" / "games.json"
-WEB_GAMES_PATH = ROOT_DIR / "web" / "data" / "games.json"
 
 
 def slugify(title: str) -> str:
@@ -38,10 +37,16 @@ def load_admin_state(root_dir: Path = ROOT_DIR) -> dict[str, Any]:
     return {"config": cfg, "games_payload": games}
 
 
+def load_hardware_dbs(root_dir: Path = ROOT_DIR) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    cpus = json.loads((root_dir / "data" / "cpus.json").read_text(encoding="utf-8"))
+    gpus = json.loads((root_dir / "data" / "gpus.json").read_text(encoding="utf-8"))
+    return cpus, gpus
+
+
 def save_config(new_cfg: dict[str, Any], root_dir: Path = ROOT_DIR) -> dict[str, Any]:
     """Validate and save store config to config.json and web/config.json."""
     cleaned = {
-        "shop_name": str(new_cfg.get("shop_name") or "CekGameHDD").strip(),
+        "shop_name": str(new_cfg.get("shop_name") or "Plugnplay.MY").strip(),
         "shop_tagline": str(new_cfg.get("shop_tagline") or "").strip(),
         "whatsapp_number": re.sub(r"\D", "", str(new_cfg.get("whatsapp_number") or "")),
         "games_url": str(new_cfg.get("games_url") or "").strip(),
@@ -122,8 +127,15 @@ def save_games(games_list: list[dict[str, Any]], root_dir: Path = ROOT_DIR) -> d
 
 
 class AdminHandler(SimpleHTTPRequestHandler):
-    def __init__(self, *args: Any, root_dir: Path = ROOT_DIR, **kwargs: Any) -> None:
+    def __init__(
+        self,
+        *args: Any,
+        root_dir: Path = ROOT_DIR,
+        hw_cache: tuple[list[dict[str, Any]], list[dict[str, Any]]] | None = None,
+        **kwargs: Any,
+    ) -> None:
         self.root_dir = root_dir
+        self.hw_cache = hw_cache or load_hardware_dbs(root_dir)
         super().__init__(*args, directory=str(root_dir / "admin"), **kwargs)
 
     def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
@@ -154,23 +166,95 @@ class AdminHandler(SimpleHTTPRequestHandler):
 
     def do_POST(self) -> None:  # noqa: N802
         path = urllib.parse.urlparse(self.path).path
+        cpus, gpus = self.hw_cache
         try:
             body = self._read_json_body()
             if path == "/api/admin/config":
                 saved = save_config(body, self.root_dir)
                 self._send_json({"ok": True, "config": saved})
                 return
+
             if path == "/api/admin/games":
                 saved = save_games(body.get("games") or [], self.root_dir)
                 self._send_json({"ok": True, "games_payload": saved})
                 return
+
+            if path == "/api/admin/autofill":
+                title = str(body.get("title") or "").strip()
+                size_gb = float(body.get("size_gb") or 50)
+                if not title:
+                    self._send_json({"ok": False, "error": "Tajuk game diperlukan"}, status=400)
+                    return
+                res = autofill_game_from_steam(title, size_gb, cpus, gpus)
+                self._send_json({"ok": True, **res})
+                return
+
+            if path == "/api/admin/quick-add":
+                entries = body.get("entries") or []
+                publish_now = bool(body.get("publish", True))
+                if not entries:
+                    self._send_json({"ok": False, "error": "Tiada game untuk ditambah"}, status=400)
+                    return
+
+                current_state = load_admin_state(self.root_dir)
+                games_list: list[dict[str, Any]] = list(current_state["games_payload"].get("games") or [])
+                by_title = {g["title"].lower(): idx for idx, g in enumerate(games_list)}
+                added_info: list[dict[str, Any]] = []
+
+                for entry in entries:
+                    title = str(entry.get("title") or "").strip()
+                    size_gb = float(entry.get("size_gb") or 50)
+                    if not title or size_gb <= 0:
+                        continue
+                    res = autofill_game_from_steam(title, size_gb, cpus, gpus)
+                    new_game = res["game"]
+                    key = new_game["title"].lower()
+                    if key in by_title:
+                        games_list[by_title[key]] = new_game
+                    else:
+                        by_title[key] = len(games_list)
+                        games_list.append(new_game)
+                    added_info.append({
+                        "title": new_game["title"],
+                        "size_gb": new_game["size_gb"],
+                        "genre": new_game["genre"],
+                        "steam_found": res["steam_found"],
+                        "min_label": new_game["min"]["label"],
+                        "rec_label": new_game["rec"]["label"],
+                    })
+
+                saved_payload = save_games(games_list, self.root_dir)
+                published = False
+                publish_error = ""
+                if publish_now:
+                    try:
+                        publish_to_github()
+                        published = True
+                    except Exception as pub_exc:
+                        publish_error = str(pub_exc)
+
+                self._send_json({
+                    "ok": True,
+                    "added": added_info,
+                    "published": published,
+                    "publish_error": publish_error,
+                    "games_payload": saved_payload,
+                })
+                return
+
+            if path == "/api/admin/publish":
+                publish_to_github()
+                self._send_json({"ok": True})
+                return
+
             self._send_json({"ok": False, "error": "Endpoint tidak sah"}, status=404)
         except Exception as exc:
             self._send_json({"ok": False, "error": str(exc)}, status=400)
 
 
 def start_admin_server(root_dir: Path = ROOT_DIR, port: int = 0) -> tuple[ThreadingHTTPServer, int]:
-    handler = functools.partial(AdminHandler, root_dir=root_dir)
+    hw_cache = load_hardware_dbs(root_dir)
+    handler = functools.partial(AdminHandler, root_dir=root_dir, hw_cache=hw_cache)
     server = ThreadingHTTPServer(("127.0.0.1", port), handler)
     actual_port = server.server_address[1]
     thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -179,7 +263,7 @@ def start_admin_server(root_dir: Path = ROOT_DIR, port: int = 0) -> tuple[Thread
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Panel Admin Seller CekGameHDD")
+    parser = argparse.ArgumentParser(description="Panel Admin Seller Plugnplay.MY")
     parser.add_argument("--server-only", action="store_true", help="Jalankan server sahaja tanpa buka browser")
     parser.add_argument("--port", type=int, default=0, help="Port untuk server")
     args = parser.parse_args()

@@ -15,6 +15,7 @@ from app import fetch_games_catalog, is_allowed_external_url  # noqa: E402
 from matcher import evaluate_game, match_detected_hardware, search_hardware  # noqa: E402
 from pc_scanner import scan_pc  # noqa: E402
 from seller_admin import save_config, save_games  # noqa: E402
+from tools.steam_autofill import autofill_game_from_steam, parse_bulk_lines, parse_requirements_html  # noqa: E402
 
 
 class TestCore(unittest.TestCase):
@@ -146,6 +147,33 @@ class TestCore(unittest.TestCase):
             }], root_dir=tmp_root)
             self.assertEqual(len(saved_games["games"]), 1)
             self.assertTrue((tmp_root / "web" / "data" / "games.json").exists())
+
+    def test_parse_bulk_lines(self) -> None:
+        raw = "Cyberpunk 2077 - 85.50 GB\nGTA V - 119.66\n# komen\nBad line"
+        parsed = parse_bulk_lines(raw)
+        self.assertEqual(parsed, [("Cyberpunk 2077", 85.5), ("GTA V", 119.66)])
+
+    def test_parse_requirements_html(self) -> None:
+        sample = (
+            "<strong>Minimum:</strong><ul>"
+            "<li><strong>Processor:</strong> Core i5-10400 or Ryzen 5 3600</li>"
+            "<li><strong>Memory:</strong> 16 GB RAM</li>"
+            "<li><strong>Graphics:</strong> GeForce GTX 1660 or Radeon RX 580</li></ul>"
+        )
+        req = parse_requirements_html(sample, self.cpus, self.gpus, fallback_tier="min")
+        self.assertEqual(req["ram_gb"], 16)
+        self.assertGreaterEqual(req["cpu_score"], 10000)
+        self.assertGreaterEqual(req["gpu_score"], 7500)
+
+    def test_autofill_cyberpunk_live(self) -> None:
+        res = autofill_game_from_steam("Cyberpunk 2077", 85.5, self.cpus, self.gpus)
+        self.assertTrue(res["steam_found"])
+        g = res["game"]
+        self.assertEqual(g["title"], "Cyberpunk 2077")
+        self.assertEqual(g["size_gb"], 85.5)
+        self.assertIn("1091500/header.jpg", g["image"])
+        self.assertGreaterEqual(g["min"]["ram_gb"], 8)
+        self.assertGreaterEqual(g["rec"]["gpu_score"], g["min"]["gpu_score"])
 
 
 if __name__ == "__main__":
