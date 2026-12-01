@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plugnplay.MY — Semak Spec PC &amp; Game Hard Disk</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/logo.png" alt="Plugnplay.MY" class="brand-logo-img" id="brandLogo" />
+        <div>
+          <h1 id="shopTitle">Plugnplay.MY</h1>
+          <p class="subtitle" id="shopTagline">Hard Disk Game 500GB Plug &amp; Play (RM 109) — Semak Spec PC Sebelum Beli</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a id="headerDownloadExeBtn" class="btn btn-primary btn-sm hidden" href="https://github.com/akiltermizi-glitch/plugnplay-my/releases/latest/download/Plugnplay.MY.exe" target="_blank" rel="noopener">⬇️ Muat Turun .exe</a>
+        <span id="catalogBadge" class="badge badge-neutral">Memuatkan katalog...</span>
+        <button id="refreshCatalogBtn" class="btn btn-ghost btn-sm" title="Muat semula senarai game terkini">↻ Kemaskini Senarai</button>
+      </div>
+    </header>
+
+    <!-- Mode Switcher & PC Spec Panel -->
+    <section class="panel spec-panel">
+      <div class="mode-tabs" role="tablist">
+        <button id="tabAuto" class="tab-btn active" role="tab" aria-selected="true">
+          ⚡ Auto Scan PC (Portabel)
+        </button>
+        <button id="tabManual" class="tab-btn" role="tab" aria-selected="false">
+          ⌨️ Semak Manual (Carian Pantas)
+        </button>
+      </div>
+
+      <!-- Tab 1: Auto Scan -->
+      <div id="autoPane" class="tab-pane active">
+        <div id="autoDesktopArea">
+          <div class="auto-header">
+            <div>
+              <strong>Pengesanan Automatik Perkakasan PC</strong>
+              <p class="muted" id="autoScanNote">Mengimbas CPU, GPU, VRAM &amp; RAM komputer ini...</p>
+            </div>
+            <button id="rescanBtn" class="btn btn-primary btn-sm">🔍 Scan Semula PC</button>
+          </div>
+          <div id="multiGpuWrap" class="multi-gpu-wrap hidden">
+            <label for="detectedGpuSelect">Lebih daripada 1 GPU dikesan (Laptop Dual-GPU):</label>
+            <select id="detectedGpuSelect"></select>
+          </div>
+        </div>
+        <div id="autoWebNotice" class="web-notice hidden">
+          <div class="notice-icon">🌐</div>
+          <div style="flex:1;">
+            <strong>Anda sedang menggunakan Versi Web.</strong>
+            <p>Browser tidak membenarkan pengesanan CPU/GPU secara automatik atas faktor keselamatan. Sila guna tab <strong>Semak Manual (Carian Pantas)</strong> — taip je nama pendek macam <code>1650</code>, <code>i5 10400</code>, atau <code>r5 5600</code>, terus jumpa! Atau muat turun aplikasi Windows <strong>Plugnplay.MY.exe</strong> untuk imbas PC anda secara automatik.</p>
+            <div style="margin-top:10px;">
+              <a id="exeDownloadBtn" class="btn btn-primary btn-sm" style="display:inline-block;text-decoration:none;" href="https://github.com/akiltermizi-glitch/plugnplay-my/releases/latest/download/Plugnplay.MY.exe" target="_blank" rel="noopener">⬇️ Muat Turun Plugnplay.MY.exe (Auto-Scan PC)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Manual Input with Smart Autocomplete -->
+      <div id="manualPane" class="tab-pane">
+        <div class="manual-grid">
+          <div class="field autocomplete-wrap">
+            <label for="cpuInput">Processor (CPU)</label>
+            <input id="cpuInput" type="text" autocomplete="off"
+              placeholder="Taip ringkas cth: i5 10400, r5 5600, i3 12..." />
+            <div id="cpuDropdown" class="autocomplete-list hidden"></div>
+            <small id="cpuSelectedHint" class="field-hint">Belum dipilih</small>
+          </div>
+
+          <div class="field autocomplete-wrap">
+            <label for="gpuInput">Graphics Card (GPU)</label>
+            <input id="gpuInput" type="text" autocomplete="off"
+              placeholder="Taip ringkas cth: 1650, 3050 laptop, rx 580, uhd..." />
+            <div id="gpuDropdown" class="autocomplete-list hidden"></div>
+            <small id="gpuSelectedHint" class="field-hint">Belum dipilih</small>
+          </div>
+
+          <div class="field">
+            <label>RAM (GB)</label>
+            <div class="ram-pills" id="ramPills">
+              <button type="button" class="pill" data-ram="4">4 GB</button>
+              <button type="button" class="pill" data-ram="8">8 GB</button>
+              <button type="button" class="pill" data-ram="12">12 GB</button>
+              <button type="button" class="pill active" data-ram="16">16 GB</button>
+              <button type="button" class="pill" data-ram="32">32 GB</button>
+              <button type="button" class="pill" data-ram="64">64 GB</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="vramInput">VRAM GPU (GB)</label>
+            <input id="vramInput" type="number" min="1" max="48" step="1" value="4" />
+            <small class="field-hint">Auto ikut GPU dipilih (boleh ubah)</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Spec Summary Strip -->
+      <div class="spec-summary">
+        <div class="spec-chip">
+          <span class="chip-label">CPU</span>
+          <strong id="sumCpu">-</strong>
+        </div>
+        <div class="spec-chip">
+          <span class="chip-label">GPU</span>
+          <strong id="sumGpu">-</strong>
+        </div>
+        <div class="spec-chip">
+          <span class="chip-label">RAM / VRAM</span>
+          <strong id="sumRam">-</strong>
+        </div>
+        <div class="spec-chip spec-chip-tier">
+          <span class="chip-label">Tahap PC</span>
+          <strong id="sumTier">-</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats, Auto-Suggest & Filters -->
+    <section class="controls-bar">
+      <div class="stat-filters" id="statusFilters">
+        <button class="stat-btn active" data-status="all">Semua <span id="countAll">0</span></button>
+        <button class="stat-btn stat-rec" data-status="recommended">✅ Lepas Lancar <span id="countRec">0</span></button>
+        <button class="stat-btn stat-min" data-status="minimum">⚠️ Boleh (Low) <span id="countMin">0</span></button>
+        <button class="stat-btn stat-no" data-status="not_supported">❌ Tak Lepas <span id="countNo">0</span></button>
+        <button id="autoSuggestBtn" class="btn btn-accent" title="Automatik pilihkan game terbaik yang lepas main ikut saiz HDD">
+          ✨ Auto-Cadang Pakej
+        </button>
+      </div>
+      <div class="search-sort">
+        <input id="gameSearch" type="search" placeholder="Cari nama game..." />
+        <select id="genreFilter">
+          <option value="all">Semua Genre</option>
+        </select>
+        <select id="sortSelect">
+          <option value="status">Susun: Status Lepas Dulu</option>
+          <option value="size_asc">Susun: Saiz Kecil → Besar</option>
+          <option value="size_desc">Susun: Saiz Besar → Kecil</option>
+          <option value="name_asc">Susun: Nama A-Z</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Game Cards Grid -->
+    <main id="gamesGrid" class="games-grid"></main>
+
+    <div class="site-copyright">
+      © 2026 <strong>Plugnplay.MY</strong> • Hak Cipta Terpelihara • WhatsApp: <span id="copyrightWa">011-12193880</span>
+    </div>
+  </div>
+
+  <!-- Sticky Bottom HDD Planner Bar -->
+  <footer class="planner-bar">
+    <div id="plannerDrawer" class="planner-drawer hidden">
+      <div class="drawer-header">
+        <strong>Senarai Game Dipilih Untuk Hard Disk (<span id="drawerCount">0</span>)</strong>
+        <button id="clearSelectionBtn" class="btn btn-ghost btn-sm">Kosongkan Semua</button>
+      </div>
+      <div id="selectedGamesList" class="selected-list"></div>
+    </div>
+
+    <div class="planner-inner">
+      <div class="hdd-capacity-box">
+        <div class="hdd-top">
+          <label for="hddSelect">Pakej Hard Disk:</label>
+          <select id="hddSelect">
+            <option value="465">500 GB (465 GB boleh guna)</option>
+            <option value="931">1 TB (931 GB boleh guna)</option>
+            <option value="1862">2 TB (1862 GB boleh guna)</option>
+          </select>
+          <span id="capacityText" class="capacity-text">0 GB / 465 GB digunakan</span>
+        </div>
+        <div class="progress-track">
+          <div id="capacityBar" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="planner-actions">
+        <button id="toggleDrawerBtn" class="btn btn-ghost">
+          📦 Dipilih (<span id="selectedCount">0</span>)
+        </button>
+        <button id="copyWhatsappBtn" class="btn btn-ghost">
+          📋 Copy Laporan
+        </button>
+        <button id="sendWhatsappBtn" class="btn btn-success">
+          💬 Hantar ke WhatsApp
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Preview Laporan WhatsApp -->
+  <div id="reportModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Laporan Spec PC &amp; Pilihan Game</h3>
+        <button id="closeModalBtn" class="btn btn-ghost btn-sm">✕</button>
+      </div>
+      <p class="muted">Teks ini telah disalin ke clipboard dan sedia untuk dihantar kepada seller di WhatsApp:</p>
+      <textarea id="reportTextarea" rows="12" readonly></textarea>
+      <div class="modal-footer">
+        <button id="modalWhatsappBtn" class="btn btn-success">💬 Buka WhatsApp</button>
+        <button id="modalCopyBtn" class="btn btn-primary">📋 Salin Teks</button>
+        <button id="modalCloseOk" class="btn btn-ghost">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

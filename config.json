@@ -1,0 +1,16 @@
+{
+  "shop_name": "Plugnplay.MY",
+  "shop_tagline": "Hard Disk Game 500GB Plug & Play (RM 109) — Semak Spec PC Sebelum Beli",
+  "whatsapp_number": "601112193880",
+  "games_url": "https://akiltermizi-glitch.github.io/plugnplay-my/data/games.json",
+  "exe_download_url": "https://github.com/akiltermizi-glitch/plugnplay-my/releases/latest/download/Plugnplay.MY.exe",
+  "default_hdd_gb": 500,
+  "hdd_packages": [
+    {
+      "label": "500 GB",
+      "usable_gb": 465,
+      "price_rm": "109"
+    }
+  ],
+  "whatsapp_note": "Terima kasih! Hantar laporan ini ke WhatsApp Plugnplay.MY (011-12193880) untuk pengesahan order."
+}
