@@ -135,6 +135,7 @@ class AppState:
             "shop_tagline": "Hard Disk Game 500GB Plug & Play (RM 109) — Semak Spec PC Sebelum Beli",
             "whatsapp_number": "601112193880",
             "games_url": "",
+            "exe_download_url": "https://github.com/akiltermizi-glitch/plugnplay-my/releases/latest/download/Plugnplay.MY.exe",
             "default_hdd_gb": 500,
             "hdd_packages": [
                 {"label": "500 GB", "usable_gb": 465, "price_rm": "109"},

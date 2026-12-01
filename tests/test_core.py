@@ -149,9 +149,25 @@ class TestCore(unittest.TestCase):
             self.assertTrue((tmp_root / "web" / "data" / "games.json").exists())
 
     def test_parse_bulk_lines(self) -> None:
-        raw = "Cyberpunk 2077 - 85.50 GB\nGTA V - 119.66\n# komen\nBad line"
+        raw = (
+            "1. Cyberpunk 2077 - 85.50 GB\n"
+            "• GTA V (119.66 GB)\n"
+            "Elden Ring\t69.16\n"
+            "Hollow Knight | 900 MB\n"
+            "2) Cyberpunk 2077 - 86.0 GB\n"
+            "# komen\n"
+            "Bad line"
+        )
         parsed = parse_bulk_lines(raw)
-        self.assertEqual(parsed, [("Cyberpunk 2077", 85.5), ("GTA V", 119.66)])
+        self.assertEqual(
+            parsed,
+            [
+                ("Cyberpunk 2077", 86.0),
+                ("GTA V", 119.66),
+                ("Elden Ring", 69.16),
+                ("Hollow Knight", 0.9),
+            ],
+        )
 
     def test_parse_requirements_html(self) -> None:
         sample = (

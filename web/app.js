@@ -277,6 +277,11 @@
     if (cfg.shop_tagline) {
       el("shopTagline").textContent = cfg.shop_tagline;
     }
+    const exeUrl = (cfg.exe_download_url || "https://github.com/akiltermizi-glitch/plugnplay-my/releases/latest/download/Plugnplay.MY.exe").trim();
+    if (exeUrl) {
+      if (el("exeDownloadBtn")) el("exeDownloadBtn").href = exeUrl;
+      if (el("headerDownloadExeBtn")) el("headerDownloadExeBtn").href = exeUrl;
+    }
 
     const packages = Array.isArray(cfg.hdd_packages) && cfg.hdd_packages.length ? cfg.hdd_packages : DEFAULT_PACKAGES;
     const hddSelect = el("hddSelect");
@@ -855,6 +860,9 @@
     } else {
       el("autoDesktopArea").classList.add("hidden");
       el("autoWebNotice").classList.remove("hidden");
+      if (el("headerDownloadExeBtn") && (state.config.exe_download_url || "").trim()) {
+        el("headerDownloadExeBtn").classList.remove("hidden");
+      }
       const [cpus, gpus] = await Promise.all([
         fetchJsonWithTimeout("data/cpus.json", 8000),
         fetchJsonWithTimeout("data/gpus.json", 8000),

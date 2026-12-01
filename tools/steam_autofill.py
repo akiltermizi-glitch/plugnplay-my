@@ -33,23 +33,42 @@ DEFAULT_REC_REQ: dict[str, Any] = {
 
 
 def parse_bulk_lines(text: str) -> list[tuple[str, float]]:
-    """Parse bulk lines like 'Cyberpunk 2077 - 85.5 GB' into (title, size_gb)."""
-    results: list[tuple[str, float]] = []
+    """Parse flexible copy-paste lines into (title, size_gb).
+
+    Supports:
+    - 'Cyberpunk 2077 - 85.5 GB' / 'GTA V | 119.66' / 'Elden Ring\t69.16 GB'
+    - '1. Black Myth: Wukong - 141.11 GB' / '• Left 4 Dead 2 (21.43 GB)'
+    - MB units like 'Game Ringan - 850 MB' -> 0.85 GB
+    """
+    dedup: dict[str, tuple[str, float]] = {}
     for raw_line in (text or "").splitlines():
         line = raw_line.strip()
         if not line or line.startswith("#"):
             continue
-        m = re.match(r"^(.*?)\s*(?:[-–|,])\s*([\d.]+)\s*(?:gb)?\s*$", line, re.IGNORECASE)
+
+        # Strip optional list prefix e.g. "1. ", "12) ", "• ", "- "
+        line = re.sub(r"^(?:\d+[.)]\s*|[•*]\s+|-\s+)", "", line).strip()
+        if not line:
+            continue
+
+        m = re.match(r"^(.*?)\s*\(\s*([\d.]+)\s*(gb|g|mb)?\s*\)\s*$", line, re.IGNORECASE)
+        if not m:
+            m = re.match(r"^(.*?)\s*(?:[-–—|,\t]+)\s*([\d.]+)\s*(gb|g|mb)?\s*$", line, re.IGNORECASE)
         if not m:
             continue
-        title = m.group(1).strip()
+
+        title = m.group(1).strip(" -–—|,\t")
+        unit = (m.group(3) or "gb").lower()
         try:
-            size_gb = round(float(m.group(2)), 2)
+            num = float(m.group(2))
         except ValueError:
             continue
+
+        size_gb = round(num / 1000.0, 2) if unit == "mb" else round(num, 2)
+        size_gb = max(0.1, size_gb) if num > 0 else 0.0
         if title and size_gb > 0:
-            results.append((title, size_gb))
-    return results
+            dedup[title.lower()] = (title, size_gb)
+    return list(dedup.values())
 
 
 def _html_to_lines(raw_html: str) -> list[str]:

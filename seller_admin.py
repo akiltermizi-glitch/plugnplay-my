@@ -1,8 +1,8 @@
 """Local Seller Admin Panel for Plugnplay.MY.
 
-Lets the seller add games in 1 click (title + size only -> auto-fetches cover,
-genre, and min/rec specs from Steam) and publish directly to GitHub Pages
-without manually editing JSON or running scripts.
+Lets the seller paste game+size lists in 1 click (auto-fetching cover, genre,
+and min/rec specs from Steam), update CPU/GPU benchmark databases in 1 click,
+publish catalog/web to GitHub Pages, and upload .exe releases.
 """
 
 from __future__ import annotations
@@ -20,7 +20,9 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
+from tools.build_hardware_db import main as build_hardware_db_main
 from tools.publish_online import publish as publish_to_github
+from tools.publish_release import publish_exe_release
 from tools.steam_autofill import autofill_game_from_steam
 
 ROOT_DIR = Path(__file__).resolve().parent
@@ -31,25 +33,42 @@ def slugify(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", (title or "").lower()).strip("-") or "game"
 
 
-def load_admin_state(root_dir: Path = ROOT_DIR) -> dict[str, Any]:
-    cfg = json.loads((root_dir / "config.json").read_text(encoding="utf-8"))
-    games = json.loads((root_dir / "data" / "games.json").read_text(encoding="utf-8"))
-    return {"config": cfg, "games_payload": games}
-
-
-def load_hardware_dbs(root_dir: Path = ROOT_DIR) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+def load_hardware_dbs(root_dir: Path = ROOT_DIR) -> dict[str, list[dict[str, Any]]]:
     cpus = json.loads((root_dir / "data" / "cpus.json").read_text(encoding="utf-8"))
     gpus = json.loads((root_dir / "data" / "gpus.json").read_text(encoding="utf-8"))
-    return cpus, gpus
+    return {"cpus": cpus, "gpus": gpus}
+
+
+def load_admin_state(
+    root_dir: Path = ROOT_DIR,
+    hw_store: dict[str, list[dict[str, Any]]] | None = None,
+) -> dict[str, Any]:
+    cfg = json.loads((root_dir / "config.json").read_text(encoding="utf-8"))
+    games = json.loads((root_dir / "data" / "games.json").read_text(encoding="utf-8"))
+    store = hw_store or load_hardware_dbs(root_dir)
+    return {
+        "config": cfg,
+        "games_payload": games,
+        "cpu_count": len(store["cpus"]),
+        "gpu_count": len(store["gpus"]),
+    }
 
 
 def save_config(new_cfg: dict[str, Any], root_dir: Path = ROOT_DIR) -> dict[str, Any]:
     """Validate and save store config to config.json and web/config.json."""
+    existing_path = root_dir / "config.json"
+    existing_cfg = json.loads(existing_path.read_text(encoding="utf-8")) if existing_path.exists() else {}
+
     cleaned = {
         "shop_name": str(new_cfg.get("shop_name") or "Plugnplay.MY").strip(),
         "shop_tagline": str(new_cfg.get("shop_tagline") or "").strip(),
         "whatsapp_number": re.sub(r"\D", "", str(new_cfg.get("whatsapp_number") or "")),
         "games_url": str(new_cfg.get("games_url") or "").strip(),
+        "exe_download_url": str(
+            new_cfg.get("exe_download_url")
+            or existing_cfg.get("exe_download_url")
+            or "https://github.com/akiltermizi-glitch/plugnplay-my/releases/latest/download/Plugnplay.MY.exe"
+        ).strip(),
         "default_hdd_gb": int(new_cfg.get("default_hdd_gb") or 500),
         "hdd_packages": [
             {
@@ -131,11 +150,11 @@ class AdminHandler(SimpleHTTPRequestHandler):
         self,
         *args: Any,
         root_dir: Path = ROOT_DIR,
-        hw_cache: tuple[list[dict[str, Any]], list[dict[str, Any]]] | None = None,
+        hw_store: dict[str, list[dict[str, Any]]] | None = None,
         **kwargs: Any,
     ) -> None:
         self.root_dir = root_dir
-        self.hw_cache = hw_cache or load_hardware_dbs(root_dir)
+        self.hw_store = hw_store or load_hardware_dbs(root_dir)
         super().__init__(*args, directory=str(root_dir / "admin"), **kwargs)
 
     def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
@@ -158,7 +177,7 @@ class AdminHandler(SimpleHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802
         path = urllib.parse.urlparse(self.path).path
         if path == "/api/admin/state":
-            self._send_json(load_admin_state(self.root_dir))
+            self._send_json(load_admin_state(self.root_dir, self.hw_store))
             return
         if path == "/":
             self.path = "/index.html"
@@ -166,7 +185,8 @@ class AdminHandler(SimpleHTTPRequestHandler):
 
     def do_POST(self) -> None:  # noqa: N802
         path = urllib.parse.urlparse(self.path).path
-        cpus, gpus = self.hw_cache
+        cpus = self.hw_store["cpus"]
+        gpus = self.hw_store["gpus"]
         try:
             body = self._read_json_body()
             if path == "/api/admin/config":
@@ -196,7 +216,7 @@ class AdminHandler(SimpleHTTPRequestHandler):
                     self._send_json({"ok": False, "error": "Tiada game untuk ditambah"}, status=400)
                     return
 
-                current_state = load_admin_state(self.root_dir)
+                current_state = load_admin_state(self.root_dir, self.hw_store)
                 games_list: list[dict[str, Any]] = list(current_state["games_payload"].get("games") or [])
                 by_title = {g["title"].lower(): idx for idx, g in enumerate(games_list)}
                 added_info: list[dict[str, Any]] = []
@@ -242,9 +262,38 @@ class AdminHandler(SimpleHTTPRequestHandler):
                 })
                 return
 
+            if path == "/api/admin/update-hardware-db":
+                build_hardware_db_main()
+                fresh = load_hardware_dbs(self.root_dir)
+                self.hw_store["cpus"] = fresh["cpus"]
+                self.hw_store["gpus"] = fresh["gpus"]
+
+                published = False
+                publish_error = ""
+                if bool(body.get("publish", True)):
+                    try:
+                        publish_to_github()
+                        published = True
+                    except Exception as pub_exc:
+                        publish_error = str(pub_exc)
+
+                self._send_json({
+                    "ok": True,
+                    "cpu_count": len(fresh["cpus"]),
+                    "gpu_count": len(fresh["gpus"]),
+                    "published": published,
+                    "publish_error": publish_error,
+                })
+                return
+
             if path == "/api/admin/publish":
                 publish_to_github()
                 self._send_json({"ok": True})
+                return
+
+            if path == "/api/admin/publish-exe":
+                release_url = publish_exe_release()
+                self._send_json({"ok": True, "release_url": release_url})
                 return
 
             self._send_json({"ok": False, "error": "Endpoint tidak sah"}, status=404)
@@ -253,8 +302,8 @@ class AdminHandler(SimpleHTTPRequestHandler):
 
 
 def start_admin_server(root_dir: Path = ROOT_DIR, port: int = 0) -> tuple[ThreadingHTTPServer, int]:
-    hw_cache = load_hardware_dbs(root_dir)
-    handler = functools.partial(AdminHandler, root_dir=root_dir, hw_cache=hw_cache)
+    hw_store = load_hardware_dbs(root_dir)
+    handler = functools.partial(AdminHandler, root_dir=root_dir, hw_store=hw_store)
     server = ThreadingHTTPServer(("127.0.0.1", port), handler)
     actual_port = server.server_address[1]
     thread = threading.Thread(target=server.serve_forever, daemon=True)
